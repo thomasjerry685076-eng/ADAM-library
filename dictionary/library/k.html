@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1> ADAM Library</h1>
+    <p>Learn HTML, CSS, JavaScript & Tailwind CSS</p>
+  </header>
+
+  <main class="library">
+
+    <div class="book-card">
+      <h2>HTML Handbook</h2>
+      <p>Learn the structure of web pages using HTML.</p>
+      <button onclick="showBook('html')">Read Book</button>
+    </div>
+
+    <div class="book-card">
+      <h2>CSS Mastery</h2>
+      <p>Style beautiful websites with CSS.</p>
+      <button onclick="showBook('css')">Read Book</button>
+    </div>
+
+    <div class="book-card">
+      <h2>JavaScript Guide</h2>
+      <p>Make websites interactive with JavaScript.</p>
+      <button onclick="showBook('js')">Read Book</button>
+    </div>
+
+    <div class="book-card">
+      <h2>Tailwind CSS</h2>
+      <p>Build modern UIs with Tailwind CSS.</p>
+      <button onclick="showBook('tailwind')">Read Book</button>
+    </div>
+
+  </main>
+
+  <section id="reader">
+    <h2>Book Content</h2>
+    <div id="content">
+      Select a book to start reading.
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+<script>
+    const content = document.getElementById("content");
+
+const books = {
+  html: `
+    <h2>📖 HTML</h2>
+    <p>
+      HTML stands for HyperText Markup Language.
+      It is used to create the structure of websites...
+    </p>
+
+    <button onclick="showFullBook('html')">
+      Read More
+    </button>
+  `,
+
+  css: `
+    <h2>🎨 CSS</h2>
+    <p>
+      CSS stands for Cascading Style Sheets.
+      It is used to style web pages and make them beautiful...
+    </p>
+
+    <button onclick="showFullBook('css')">
+      Read More
+    </button>
+  `,
+
+  javascript: `
+    <h2>⚡ JavaScript</h2>
+    <p>
+      JavaScript is a programming language used to add
+      interactivity to websites...
+    </p>
+
+    <button onclick="showFullBook('javascript')">
+      Read More
+    </button>
+  `,
+
+  tailwind: `
+    <h2>🚀 Tailwind CSS</h2>
+    <p>
+      Tailwind CSS is a utility-first CSS framework
+      for building modern websites...
+    </p>
+
+    <button onclick="showFullBook('tailwind')">
+      Read More
+    </button>
+  `
+};
+
+const fullBooks = {
+  html: `
+    <h2>📖 HTML Complete Guide</h2>
+    <p>HTML is the foundation of every website.</p>
+    <p>It uses tags such as h1, p, img, a, button, form and many others.</p>
+  `,
+
+  css: `
+    <h2>🎨 CSS Complete Guide</h2>
+    <p>CSS controls colors, layouts, spacing and animations.</p>
+    <p>Modern CSS includes Flexbox, Grid and Media Queries.</p>
+  `,
+
+  javascript: `
+    <h2>⚡ JavaScript Complete Guide</h2>
+    <p>JavaScript makes websites interactive.</p>
+    <p>You can create calculators, games, todo apps and APIs.</p>
+  `,
+
+  tailwind: `
+    <h2>🚀 Tailwind CSS Complete Guide</h2>
+    <p>Tailwind provides utility classes for fast development.</p>
+    <p>Examples: bg-blue-500, flex, grid, p-4 and text-white.</p>
+  `
+};
+
+function showBook(book){
+  content.innerHTML = books[book];
+}
+
+function showFullBook(book){
+  content.innerHTML = fullBooks[book];
+}
+</script>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Dictionary Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>ADAM Dictionary</h1>
+        <p class="subtitle">
+            Test your HTML, CSS, JavaScript & Tailwind knowledge
+        </p>
+
+        <div class="card">
+
+            <div class="category" id="category">
+                HTML
+            </div>
+
+            <h2 id="question">
+                What is HTML?
+            </h2>
+
+            <input
+                type="text"
+                id="answer"
+                placeholder="Type your answer..."
+            >
+
+            <button id="btn">
+                Submit Answer
+            </button>
+
+            <p id="result"></p>
+
+            <div class="score-box">
+                Score:
+                <span id="score">0</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+<script>
+    const questions = [
+{
+    category:"HTML",
+    question:"What does HTML stand for?",
+    answer:"hyper text markup language"
+},
+{
+    category:"HTML",
+    question:"Which tag creates a hyperlink?",
+    answer:"a"
+},
+{
+    category:"CSS",
+    question:"Which property changes text color?",
+    answer:"color"
+},
+{
+    category:"CSS",
+    question:"Which property is used for Flexbox?",
+    answer:"display flex"
+},
+{
+    category:"JavaScript",
+    question:"Which keyword creates a variable?",
+    answer:"let"
+},
+{
+    category:"JavaScript",
+    question:"Which method prints to the console?",
+    answer:"console.log"
+},
+{
+    category:"Tailwind CSS",
+    question:"Which class makes text blue?",
+    answer:"text-blue-500"
+},
+{
+    category:"Tailwind CSS",
+    question:"Which class creates a flex container?",
+    answer:"flex"
+}
+];
+
+const question = document.getElementById("question");
+const answer = document.getElementById("answer");
+const result = document.getElementById("result");
+const category = document.getElementById("category");
+const scoreText = document.getElementById("score");
+const btn = document.getElementById("btn");
+
+let current = 0;
+let score = 0;
+
+function showQuestion(){
+    question.textContent = questions[current].question;
+    category.textContent = questions[current].category;
+}
+
+showQuestion();
+
+btn.addEventListener("click", () => {
+
+    const userAnswer =
+    answer.value.toLowerCase().trim();
+
+    if(userAnswer === questions[current].answer){
+        result.textContent = "✅ Correct";
+        score++;
+        scoreText.textContent = score;
+    }else{
+        result.textContent =
+        "❌ Wrong. Correct answer: " +
+        questions[current].answer;
+    }
+
+    current++;
+
+    if(current < questions.length){
+
+        setTimeout(() => {
+            showQuestion();
+            answer.value = "";
+            result.textContent = "";
+        },1500);
+
+    }else{
+        question.textContent =
+        "🎉 Quiz Completed!";
+        answer.style.display = "none";
+        btn.style.display = "none";
+    }
+});
+</script>
+</html>

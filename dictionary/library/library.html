@@ -3,49 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Frontend Library</title>
+  <title>ADAM Library</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <h1> ADAM Library</h1>
+  <nav class="head">
+
+    <button class="check">
+      <h1>A</h1>
+    </button>
+  <div class="f1">
+     <form>
+   <form>
+    
+    <a href="#" onclick="showPage('About')">About</a>
+    <a href="#" onclick="showPage('Login')">Login</a>
+    <a href="#" onclick="showPage('SignUp')">Sign Up</a>
+    <button id="logoutBtn" onclick="logoutUser()">
+    Logout
+</button>
+</form>
+   </form>
+  </div>
+ </nav>
+
+
+
+ <section id="Home" class="page">
+    <h2>Welcome to ADAM Library</h2>
+    <p>
+        Learn HTML, CSS, JavaScript and Tailwind CSS for free.
+        Select a book and start learning.
+    </p>
+</section>
+
+<section id="About" class="page" style="display:none;">
+    <h2>About Us</h2>
+    <p>
+        ADAM Library is a frontend learning platform designed
+        to help beginners learn web development step by step.
+    </p>
+</section>
+
+<section id="Login" class="page" style="display:none;">
+    <h2>Login</h2>
+
+    <input type="email" id="loginEmail" placeholder="Email">
+    <br><br>
+
+   <div class="password-box">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <p class="forgot">forgot password?</p>
+    
+    <!-- <span class="eye" onclick="togglePassword('loginPassword', this)">👁️</span> -->
+</div>
+    <br><br>
+
+    <button onclick="loginUser()">Login</button>
+
+    <p id="loginMsg"></p>
+</section>
+
+<section id="SignUp" class="page" style="display:none;">
+    <h2>Create Account</h2>
+
+    <input type="text" id="signupName" placeholder="Full Name">
+    <br><br>
+
+    <input type="email" id="signupEmail" placeholder="Email">
+    <br><br>
+
+    <input type="password" id="signupPassword" placeholder="Password">
+    <br><br>
+
+    <button onclick="signupUser()">Sign Up</button>
+
+    <p id="signupMsg"></p>
+</section>
+
+ <div id="librarySection" style="display:none;">
+
+<header>
+    <h1>ADAM Library</h1>
     <p>Learn HTML, CSS, JavaScript & Tailwind CSS</p>
-  </header>
+</header>
 
-  <main class="library">
+<main class="library">
 
     <div class="book-card">
-      <h2>HTML Handbook</h2>
-      <p>Learn the structure of web pages using HTML.</p>
-      <button onclick="showBook('html')">Read Book</button>
+        <h2>HTML Handbook</h2>
+        <p>Learn the structure of web pages using HTML.</p>
+        <button onclick="showBook('html')">Read Book</button>
     </div>
 
     <div class="book-card">
-      <h2>CSS Mastery</h2>
-      <p>Style beautiful websites with CSS.</p>
-      <button onclick="showBook('css')">Read Book</button>
+        <h2>CSS Mastery</h2>
+        <p>Style beautiful websites with CSS.</p>
+        <button onclick="showBook('css')">Read Book</button>
     </div>
 
     <div class="book-card">
-      <h2>JavaScript Guide</h2>
-      <p>Make websites interactive with JavaScript.</p>
-      <button onclick="showBook('js')">Read Book</button>
+        <h2>JavaScript Guide</h2>
+        <p>Make websites interactive with JavaScript.</p>
+        <button onclick="showBook('js')">Read Book</button>
     </div>
 
     <div class="book-card">
-      <h2>Tailwind CSS</h2>
-      <p>Build modern UIs with Tailwind CSS.</p>
-      <button onclick="showBook('tailwind')">Read Book</button>
+        <h2>Tailwind CSS</h2>
+        <p>Build modern UIs with Tailwind CSS.</p>
+        <button onclick="showBook('tailwind')">Read Book</button>
     </div>
 
-  </main>
+</main>
 
-  <section id="reader">
+<section id="reader">
     <h2>Book Content</h2>
     <div id="content">
-      Select a book to start reading.
+        Select a book to start reading.
     </div>
+</section>
+
+</div>
   </section>
 
   <script src="script.js"></script>
@@ -181,6 +260,78 @@ grid-template-columns:1fr 1fr;
     <p>Combine Flexbox and Grid.</p>
   `,
 
+  js: `
+<h2>⚡ JavaScript Complete Guide</h2>
+
+<h3>Chapter 1: Introduction</h3>
+<p>
+JavaScript makes websites interactive.
+It can change HTML, CSS and respond to user actions.
+</p>
+
+<h3>Chapter 2: Variables</h3>
+<pre>
+let name = "Adam";
+const age = 20;
+</pre>
+
+<h3>Chapter 3: Data Types</h3>
+<pre>
+String
+Number
+Boolean
+Array
+Object
+</pre>
+
+<h3>Chapter 4: Functions</h3>
+<pre>
+function greet(){
+  console.log("Hello");
+}
+</pre>
+
+<h3>Chapter 5: Conditions</h3>
+<pre>
+if(age >= 18){
+  console.log("Adult");
+}
+</pre>
+
+<h3>Chapter 6: Loops</h3>
+<pre>
+for(let i = 0; i < 5; i++){
+  console.log(i);
+}
+</pre>
+
+<h3>Chapter 7: Arrays</h3>
+<pre>
+const colors = ["red","blue","green"];
+</pre>
+
+<h3>Chapter 8: Objects</h3>
+<pre>
+const user = {
+  name:"Adam",
+  age:20
+};
+</pre>
+
+<h3>Chapter 9: DOM Manipulation</h3>
+<pre>
+document.querySelector("h1").textContent =
+"Welcome";
+</pre>
+
+<h3>Chapter 10: Events</h3>
+<pre>
+button.addEventListener("click", () => {
+  alert("Button Clicked");
+});
+</pre>
+`,
+
   
 
   tailwind: `
@@ -241,6 +392,115 @@ hover:bg-blue-700
 
 function showBook(book){
   document.getElementById("content").innerHTML = books[book];
+}
+function showPage(pageId){
+
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(page=>{
+        page.style.display = "none";
+    });
+
+    document.getElementById(pageId).style.display = "block";
+}
+
+
+function signupUser(){
+
+    const name = document.getElementById("signupName").value;
+    const email = document.getElementById("signupEmail").value;
+    const password = document.getElementById("signupPassword").value;
+
+    if(!name || !email || !password){
+        document.getElementById("signupMsg").textContent =
+        "Please fill all fields";
+        return;
+    }
+
+    localStorage.setItem("name", name);
+    localStorage.setItem("email", email);
+    localStorage.setItem("password", password);
+
+    document.getElementById("signupMsg").textContent =
+    "Account created successfully!";
+}
+
+
+function loginUser(){
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    const savedEmail = localStorage.getItem("email");
+    const savedPassword = localStorage.getItem("password");
+
+    if(email === savedEmail && password === savedPassword){
+
+        document.querySelectorAll(".page").forEach(page=>{
+            page.style.display = "none";
+        });
+
+        document.getElementById("librarySection").style.display = "block";
+
+    }else{
+        document.getElementById("loginMsg").textContent =
+        "Invalid Email or Password";
+    }
+}
+
+function logoutUser(){
+
+    localStorage.removeItem("email");
+    localStorage.removeItem("password");
+
+    document.getElementById("librarySection").style.display = "none";
+
+    document.querySelectorAll(".page").forEach(page=>{
+        page.style.display = "none";
+    });
+
+    document.getElementById("Login").style.display = "block";
+
+    alert("Logged out successfully!");
+}
+function showPage(pageId){
+
+    const pages = document.querySelectorAll(".page");
+    const library = document.getElementById("librarySection");
+
+    pages.forEach(page=>{
+        page.style.display = "none";
+    });
+
+    library.style.display = "none";
+
+    document.getElementById(pageId).style.display = "block";
+}
+function showLibrary(){
+
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(page=>{
+        page.style.display = "none";
+    });
+
+    document.getElementById("librarySection").style.display = "block";
+}
+
+function logoutUser(){
+
+    document.getElementById("librarySection").style.display = "none";
+
+    document.querySelectorAll(".page").forEach(page=>{
+        page.style.display = "none";
+    });
+
+    document.getElementById("Login").style.display = "block";
+
+    document.getElementById("loginEmail").value = "";
+    document.getElementById("loginPassword").value = "";
+
+    alert("Logged out successfully!");
 }
 </script>
 </html>

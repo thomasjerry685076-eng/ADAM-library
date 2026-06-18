@@ -58,7 +58,7 @@ header p{
 button{
     border:none;
     padding:12px 20px;
-    border-radius:10px;
+    border-radius:10px; 
     background:#38bdf8;
     color:white;
     cursor:pointer;
@@ -110,7 +110,9 @@ button:hover{
 }
 .check{
     background-color: #0f172a;
-    border-radius: 100px;
+    border-radius: 200px;
+    height: 6vh;
+    width: 4vw;
 }
 .f1{
     gap: 100px;
@@ -150,12 +152,23 @@ button:hover{
 .f1 a:hover{
     color:#0f172a;
 }
-/* .password-box{ */
-    /* display: flex; */
 
-
-/* } */
 .forgot{
     margin-top: 1%;
     cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+@media screen and (max-width:950px) {
+    .f1{
+        display: none;
+    }
+    
 }
